@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Luxe | Jewellery Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="announcement">
+        ✨ A little sparkle makes every moment special ✨
+    </div>
+
+
+<div class="announcement-bar">
+    <div class="announcement-track">
+        <span>✨ 10% OFF on Your First Order</span>
+        <span>🎁 Free Delivery on 2 Orders</span>
+    </div>
+</div>
+</div>
+
+
+    <header>
+        <a href="#" class="logo">Luna <span>Luxe</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-button" onclick="openCart()">
+            🛍 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="small-heading">ELEGANCE IN EVERY DETAIL</p>
+                <h1>Jewellery that tells <span>your story.</span></h1>
+                <p>
+                    Discover beautiful pieces made to add a little sparkle
+                    to your everyday moments.
+                </p>
+                <a href="#shop" class="main-button">Explore Collection</a>
+            </div>
+        </section>
+
+        <section class="categories section" id="categories">
+            <p class="small-heading">FIND YOUR STYLE</p>
+            <h2>Shop By Category</h2>
+
+            <div class="category-buttons">
+                <button onclick="filterProducts('All')">All</button>
+                <button onclick="filterProducts('Earrings')">Earrings</button>
+                <button onclick="filterProducts('Necklaces')">Necklaces</button>
+                <button onclick="filterProducts('Rings')">Rings</button>
+                <button onclick="filterProducts('Bracelets')">Bracelets</button>
+            </div>
+        </section>
+
+        <section class="shop section" id="shop">
+            <p class="small-heading">OUR COLLECTION</p>
+            <h2>Featured Jewellery</h2>
+            <p class="section-description">
+                Beautiful designs for your everyday elegance.
+            </p>
+
+            <div class="product-grid" id="product-list"></div>
+        </section>
+
+        <section class="about section" id="about">
+            <div>
+                <p class="small-heading">OUR STORY</p>
+                <h2>A little luxury, a lot of love.</h2>
+                <p>
+                    At Luna Luxe, we believe jewellery is more than an
+                    accessory. It is a way to express your personality,
+                    celebrate special moments and feel confident every day.
+                </p>
+            </div>
+        </section>
+
+        <section class="newsletter section">
+            <h2>Stay in the sparkle</h2>
+            <p>Subscribe to receive updates about our latest collections.</p>
+
+            <form id="newsletter-form">
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">Luna <span>Luxe</span></a>
+        <p>© 2026 Luna Luxe. All rights reserved.</p>
+        <p>Made with ♡</p>
+    </footer>
+
+<!-- Shipping Details Modal -->
+<div class="checkout-modal" id="checkout-modal">
+
+    <div class="checkout-box">
+
+        <button class="close-button"
+            onclick="closeCheckout()">✕</button>
+
+        <h2>Shipping Details</h2>
+        <p>Please enter your delivery information.</p>
+
+        <form id="checkout-form">
+
+            <label>Full Name</label>
+            <input type="text" id="customer-name"
+                placeholder="Enter your full name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customer-phone"
+                placeholder="03XXXXXXXXX" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customer-email"
+                placeholder="Enter your email" required>
+
+            <label>Complete Address</label>
+            <textarea id="customer-address"
+                placeholder="House number, street, area..."
+                required></textarea>
+
+            <label>City</label>
+            <input type="text" id="customer-city"
+                placeholder="Enter your city" required>
+
+            <label>Postal Code</label>
+            <input type="text" id="postal-code"
+                placeholder="Enter postal code">
+
+            <label>Payment Method</label>
+            <select id="payment-method">
+                <option value="Cash on Delivery">
+                    Cash on Delivery
+                </option>
+            </select>
+
+            <h3>Order Total: Rs. <span id="checkout-total">0</span></h3>
+
+            <button type="submit" class="checkout-button">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+    <!-- Cart background overlay -->
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+    <!-- Shopping cart -->
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>Your Shopping Bag</h2>
+            <button class="close-button" onclick="closeCart()">✕</button>
+        </div>
+
+
+        <div id="cart-items"></div>
+
+        <div class="cart-footer">
+            <h3>Total: Rs. <span id="cart-total">0</span></h3>
+            <button class="checkout-button" onclick="checkout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
